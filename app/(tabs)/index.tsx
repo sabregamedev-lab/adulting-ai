@@ -12,7 +12,12 @@ import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import { useProfile } from "@/lib/profile-context";
 import { useAuth } from "@/hooks/use-auth";
-import { TOPIC_CATEGORIES, QUICK_QUESTIONS, FEATURED_GUIDES } from "@/lib/types";
+import {
+  TOPIC_CATEGORIES,
+  QUICK_QUESTIONS,
+  FEATURED_GUIDES,
+  TRENDING_TOPICS,
+} from "@/lib/types";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
@@ -51,7 +56,17 @@ export default function HomeScreen() {
     return (
       <ScreenContainer>
         <View style={styles.loadingContainer}>
-          <Text style={[styles.loadingText, { color: colors.muted }]}>Loading...</Text>
+          <View style={[styles.skeletonHero, { backgroundColor: colors.border }]} />
+          <View style={styles.skeletonRow}>
+            <View style={[styles.skeletonChip, { backgroundColor: colors.border }]} />
+            <View style={[styles.skeletonChip, { backgroundColor: colors.border }]} />
+            <View style={[styles.skeletonChip, { backgroundColor: colors.border }]} />
+          </View>
+          <View style={styles.skeletonRow}>
+            <View style={[styles.skeletonCard, { backgroundColor: colors.border }]} />
+            <View style={[styles.skeletonCard, { backgroundColor: colors.border }]} />
+          </View>
+          <Text style={[styles.loadingText, { color: colors.muted }]}>Loading your feed...</Text>
         </View>
       </ScreenContainer>
     );
@@ -161,6 +176,37 @@ export default function HomeScreen() {
           </ScrollView>
         </View>
 
+        {/* Trending Topics */}
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Trending Topics</Text>
+          <View style={styles.trendingGrid}>
+            {TRENDING_TOPICS.map((topic) => (
+              <Pressable
+                key={topic.id}
+                onPress={() => navigateToChat(topic.prompt, topic.category)}
+                style={({ pressed }) => [
+                  styles.trendingCard,
+                  { backgroundColor: colors.card, borderColor: colors.border },
+                  pressed && { transform: [{ scale: 0.97 }], opacity: 0.85 },
+                ]}
+              >
+                <View style={styles.trendingHeader}>
+                  <Text style={styles.trendingEmoji}>{topic.emoji}</Text>
+                  <View style={[styles.trendingBadge, { backgroundColor: colors.primary + "12" }]}>
+                    <Text style={[styles.trendingBadgeText, { color: colors.primary }]}>Hot</Text>
+                  </View>
+                </View>
+                <Text style={[styles.trendingTitle, { color: colors.foreground }]}>
+                  {topic.title}
+                </Text>
+                <Text style={[styles.trendingSubtitle, { color: colors.muted }]} numberOfLines={2}>
+                  {topic.subtitle}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+
         {/* Topic Categories Grid */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Browse Topics</Text>
@@ -229,9 +275,34 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    gap: 16,
+    paddingHorizontal: 20,
   },
   loadingText: {
     fontSize: 16,
+  },
+  skeletonHero: {
+    width: "100%",
+    height: 140,
+    borderRadius: 24,
+    opacity: 0.35,
+  },
+  skeletonRow: {
+    flexDirection: "row",
+    width: "100%",
+    gap: 12,
+  },
+  skeletonChip: {
+    height: 36,
+    flex: 1,
+    borderRadius: 18,
+    opacity: 0.3,
+  },
+  skeletonCard: {
+    height: 110,
+    flex: 1,
+    borderRadius: 18,
+    opacity: 0.25,
   },
   heroGradient: {
     borderBottomLeftRadius: 28,
@@ -329,6 +400,45 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   guideSubtitle: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  trendingGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    paddingHorizontal: 20,
+    gap: 12,
+  },
+  trendingCard: {
+    borderWidth: 1,
+    borderRadius: 18,
+    padding: 16,
+    width: "47%",
+    flexGrow: 1,
+    gap: 8,
+  },
+  trendingHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  trendingEmoji: {
+    fontSize: 24,
+  },
+  trendingBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  trendingBadgeText: {
+    fontSize: 11,
+    fontWeight: "600",
+  },
+  trendingTitle: {
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  trendingSubtitle: {
     fontSize: 13,
     lineHeight: 18,
   },
