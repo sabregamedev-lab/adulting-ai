@@ -118,3 +118,38 @@ export const FEATURED_GUIDES = [
     prompt: "Walk me through how to find a doctor, make an appointment, understand my insurance, and what to expect at a checkup. I've never done this on my own.",
   },
 ];
+
+export const TRENDING_TOPICS = [
+  {
+    id: "renters-rights",
+    title: "Renter rights & repairs",
+    subtitle: "What to do when your landlord ignores fixes",
+    emoji: "🛠️",
+    category: "housing",
+    prompt: "My landlord is ignoring repair requests. What are my rights and next steps?",
+  },
+  {
+    id: "student-loans",
+    title: "Student loan reset",
+    subtitle: "Payments, forgiveness, and budget survival",
+    emoji: "🎓",
+    category: "money",
+    prompt: "Help me make a plan for student loan payments while budgeting on a tight income.",
+  },
+  {
+    id: "job-offer",
+    title: "Negotiating your offer",
+    subtitle: "Scripts + what to ask for",
+    emoji: "💼",
+    category: "career",
+    prompt: "Give me a script to negotiate my first job offer salary and benefits.",
+  },
+  {
+    id: "insurance",
+    title: "Picking health insurance",
+    subtitle: "Deductibles, premiums, and what matters",
+    emoji: "🩺",
+    category: "health",
+    prompt: "Explain how to choose a health insurance plan and what terms matter most.",
+  },
+];
